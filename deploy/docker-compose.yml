@@ -12,6 +12,7 @@ services:
     volumes:
       - /srv/prechterator:/app:ro
     environment:
+      - SERVICE_FQDN_PRECHTERATOR_8765
       - HOST=0.0.0.0
       - PYTHONDONTWRITEBYTECODE=1
       - HETZNER_API_KEY=${HETZNER_API_KEY:?}
