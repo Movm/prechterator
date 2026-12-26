@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Python kompiliert
+        run: python -m py_compile *.py
+      - name: JavaScript kompiliert
+        run: for f in web/*.js; do node --check "$f"; done
+      - name: Compose-Datei gueltig
+        run: HETZNER_API_KEY=x docker compose -f deploy/docker-compose.yml config -q
+      - name: Keine Audiodateien oder Schluessel im Repo
+        run: "! git ls-files | grep -E '\\.(m4a|opus|mp3|wav)$|(^|/)\\.env$'"
