@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.DS_Store
+# Audio und Transkripte gehoeren den Rechteinhabern und bleiben lokal.
+data/*
+!data/antworten.json
+!data/witz.json
+!data/tabu.json

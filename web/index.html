@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F26F21">
+<meta name="description" content="Tippe eine These ein und Richard David Precht antwortet mit echtem Originalton aus „Lanz & Precht“.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Prechterator">
+<meta property="og:title" content="Prechterator">
+<meta property="og:description" content="Tippe eine These ein und Richard David Precht antwortet mit echtem Originalton aus „Lanz & Precht“.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Prechterator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="seite">
+<header>
+<a href="./" aria-label="Prechterator, zur Startseite">
+<svg width="38" height="38" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="5" width="24" height="24" fill="#fff" stroke="#1B110B" transform="rotate(17 17 17)"/><circle cx="17" cy="17" r="13.5" fill="none" stroke="#1B110B" stroke-width="1.5"/></svg>
+<span>Prechterator</span>
+</a>
+<nav aria-label="Funktionen">
+<a href="./" aria-current="page">Precht fragen</a>
+<a href="wo.html">Wo erreiche ich dich?</a>
+<a href="kalender.html">Kalender</a>
+</nav>
+</header>
+
+<main id="start" class="start">
+<div class="kopf">
+<h1 tabindex="-1">Was bewegt dich?</h1>
+<p>Precht antwortet. Mit echtem Originalton und leider nie ganz passend.</p>
+</div>
+<form id="formular" novalidate>
+<label for="eingabe">Deine These</label>
+<div class="feld">
+<textarea id="eingabe" rows="2" maxlength="600" placeholder="Meine Frau hat mich verlassen"></textarea>
+<button class="voll">Precht fragen</button>
+</div>
+<p id="leer" role="alert"></p>
+</form>
+<div id="beispiele" class="beispiele">
+<button type="button">Meine Frau hat mich verlassen</button>
+<button type="button">Mein Chef duzt mich jetzt</button>
+<button type="button">Ich will einen Hund</button>
+<button type="button">Der Müll ist wieder nicht draußen</button>
+</div>
+</main>
+
+<main id="figur" class="figurseite" hidden>
+<div class="bild">
+<svg viewBox="0 0 400 340" aria-hidden="true">
+<g id="quadrat">
+<rect x="83.6" y="53.6" width="232.8" height="232.8" stroke-width="1.75"/>
+<path d="M83.6 53.6 L316.4 286.4 M316.4 53.6 L83.6 286.4" stroke-width="0.9"/>
+</g>
+<circle cx="200" cy="170" r="131.3" fill="none" stroke="#1B110B" stroke-width="2.5"/>
+<path d="M200 170 H331.3 M200 24 V316" stroke="#1B110B" stroke-width="0.9"/>
+<circle cx="200" cy="170" r="4" fill="#1B110B"/>
+</svg>
+</div>
+<div class="worte">
+<h1 id="figur-titel" tabindex="-1"></h1>
+<p id="figur-text"></p>
+<button type="button" id="figur-knopf"></button>
+</div>
+</main>
+
+<main id="antwort" class="antwort" hidden>
+<div class="these">
+<span class="kursiv">These</span>
+<h1 id="these-titel" tabindex="-1"></h1>
+<div class="zeichnung" aria-hidden="true">
+<svg viewBox="35 5 330 330">
+<g id="dreher"><rect x="83.6" y="53.6" width="232.8" height="232.8" fill="none" stroke="#1B110B" stroke-width="1.5"/><path d="M83.6 53.6 L316.4 286.4 M316.4 53.6 L83.6 286.4" stroke="#1B110B" stroke-width="0.8"/></g>
+<circle cx="200" cy="170" r="131.3" fill="none" stroke="#1B110B" stroke-width="2"/>
+<circle cx="200" cy="170" r="3.5" fill="#1B110B"/>
+</svg>
+</div>
+</div>
+<div class="erwiderung">
+<section aria-label="Erwiderung von Precht">
+<div class="zeile">
+<span id="ordnung" class="kursiv"></span>
+<button type="button" id="vorige" class="textknopf">Vorige</button>
+</div>
+<blockquote id="zitat"></blockquote>
+<div class="player">
+<button type="button" id="abspielen" aria-label="Abspielen"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path class="pause" d="M7 3 V19 M15 3 V19" stroke="currentColor" stroke-width="3"/><path class="start-zeichen" d="M6 2.5 V19.5 L20 11 Z" fill="currentColor"/></svg></button>
+<div class="spur">
+<div id="balken" aria-hidden="true"></div>
+<input type="range" id="regler" aria-label="Stelle im Clip" min="0" step="0.1" value="0">
+</div>
+<span id="zeit"></span>
+</div>
+<div class="fussnote"><p id="quelle"></p></div>
+<button type="button" id="kontext-knopf" class="textknopf" aria-expanded="false" aria-controls="kontext">Kontext lesen</button>
+<div id="kontext" role="region" aria-label="Gespräch rund um das Zitat" hidden></div>
+</section>
+<div class="aktionen">
+<button type="button" id="noch-eine" class="voll">Noch eine</button>
+<button type="button" id="neu" class="rand">Neue These</button>
+</div>
+</div>
+</main>
+<footer>
+<a href="impressum.html">Impressum</a>
+<a href="datenschutz.html">Datenschutz</a>
+<a href="beschwerde.html">Bitte verklagen Sie mich nicht</a>
+</footer>
+</div>
+</body>
+</html>

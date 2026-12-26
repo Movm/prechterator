@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F26F21">
+<meta name="description" content="Jeden Tag ein zufälliges Zitat von Richard David Precht, zum Nachlesen und Anhören.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Prechterator">
+<meta property="og:title" content="Precht-Kalender">
+<meta property="og:description" content="Jeden Tag ein zufälliges Zitat von Richard David Precht, zum Nachlesen und Anhören.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Kalender · Prechterator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="kalender.js" defer></script>
+</head>
+<body>
+<div class="seite">
+<header>
+<a href="./" aria-label="Prechterator, zur Startseite">
+<svg width="38" height="38" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="5" width="24" height="24" fill="#fff" stroke="#1B110B" transform="rotate(17 17 17)"/><circle cx="17" cy="17" r="13.5" fill="none" stroke="#1B110B" stroke-width="1.5"/></svg>
+<span>Prechterator</span>
+</a>
+<nav aria-label="Funktionen">
+<a href="./">Precht fragen</a>
+<a href="wo.html">Wo erreiche ich dich?</a>
+<a href="kalender.html" aria-current="page">Kalender</a>
+</nav>
+</header>
+
+<main class="kalender">
+<section aria-label="Kalenderblatt" hidden>
+<p id="wochentag" class="kursiv"></p>
+<h1><span id="tag"></span><span id="monat"></span></h1>
+<blockquote id="zitat"></blockquote>
+<p id="quelle" class="quelle"></p>
+<button type="button" id="hoeren" class="voll">Anhören</button>
+</section>
+<p id="fehler" role="alert" hidden>Das Kalenderblatt ließ sich nicht laden. Bitte die Seite neu laden.</p>
+</main>
+<footer>
+<a href="impressum.html">Impressum</a>
+<a href="datenschutz.html">Datenschutz</a>
+<a href="beschwerde.html">Bitte verklagen Sie mich nicht</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Coolify: Ressource "Docker Compose Empty", diesen Inhalt einfuegen.
+# HETZNER_API_KEY in Coolify unter "Environment Variables" setzen.
+# Code und Daten liegen auf dem Server unter /srv/prechterator (siehe hochladen.sh).
+services:
+  prechterator:
+    image: python:3.13-slim
+    working_dir: /app
+    command: python3 server.py
+    user: nobody
+    read_only: true
+    restart: unless-stopped
+    volumes:
+      - /srv/prechterator:/app:ro
+    environment:
+      - HOST=0.0.0.0
+      - PYTHONDONTWRITEBYTECODE=1
+      - HETZNER_API_KEY=${HETZNER_API_KEY:?}
+    expose:
+      - "8765"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/gesund')"]
+      interval: 30s
+      start_period: 30s
