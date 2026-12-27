@@ -1,0 +1,17 @@
+# Coolify baut diese Datei bei jedem Push auf main.
+# Die Daten ausserhalb des Repos liegen auf dem Server (siehe deploy/hochladen.sh).
+services:
+  prechterator:
+    build: .
+    read_only: true
+    restart: unless-stopped
+    environment:
+      - HETZNER_API_KEY=${HETZNER_API_KEY:?}
+    volumes:
+      - /srv/prechterator/data/clips:/app/data/clips:ro
+      - /srv/prechterator/data/transkripte:/app/data/transkripte:ro
+      - /srv/prechterator/data/clips.json:/app/data/clips.json:ro
+      - /srv/prechterator/data/embeddings-bge-m3.json:/app/data/embeddings-bge-m3.json:ro
+      - /srv/prechterator/data/wo.json:/app/data/wo.json:ro
+    expose:
+      - "8765"

@@ -18,6 +18,6 @@ jobs:
       - name: JavaScript kompiliert
         run: for f in web/*.js; do node --check "$f"; done
       - name: Image baut
-        run: docker build .
+        run: HETZNER_API_KEY=x docker compose build
       - name: Keine Audiodateien oder Schluessel im Repo
         run: "! git ls-files | grep -E '\\.(m4a|opus|mp3|wav)$|(^|/)\\.env$'"

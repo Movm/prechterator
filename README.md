@@ -32,7 +32,7 @@ Danach http://127.0.0.1:8765. Zum Schneiden der Clips braucht es `ffmpeg`.
 
 ## Server
 
-Coolify baut das `Dockerfile` bei jedem Push auf `main`. `HETZNER_API_KEY` steht in den Umgebungsvariablen der Anwendung. Die Daten, die nicht im Repo liegen, kopiert `deploy/hochladen.sh` nach `/srv/prechterator/data`; eingehängt werden sie einzeln:
+Coolify baut `docker-compose.yaml` bei jedem Push auf `main`. `HETZNER_API_KEY` steht in den Umgebungsvariablen der Anwendung. Die Daten, die nicht im Repo liegen, kopiert `deploy/hochladen.sh` nach `/srv/prechterator/data`; die Compose-Datei hängt sie einzeln ein:
 
 | auf dem Server | im Container |
 | --- | --- |
