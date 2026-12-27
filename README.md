@@ -28,7 +28,19 @@ Audio und Transkripte gehören den Rechteinhabern und sind nicht enthalten. `cli
 HETZNER_API_KEY=... python3 server.py
 ```
 
-Danach http://127.0.0.1:8765. Zum Schneiden der Clips braucht es `ffmpeg`. Für den Server: `deploy/docker-compose.yml` und `deploy/hochladen.sh`.
+Danach http://127.0.0.1:8765. Zum Schneiden der Clips braucht es `ffmpeg`. 
+
+## Server
+
+Coolify baut das `Dockerfile` bei jedem Push auf `main`. `HETZNER_API_KEY` steht in den Umgebungsvariablen der Anwendung. Die Daten, die nicht im Repo liegen, kopiert `deploy/hochladen.sh` nach `/srv/prechterator/data`; eingehängt werden sie einzeln:
+
+| auf dem Server | im Container |
+| --- | --- |
+| `/srv/prechterator/data/clips` | `/app/data/clips` |
+| `/srv/prechterator/data/transkripte` | `/app/data/transkripte` |
+| `/srv/prechterator/data/clips.json` | `/app/data/clips.json` |
+| `/srv/prechterator/data/embeddings-bge-m3.json` | `/app/data/embeddings-bge-m3.json` |
+| `/srv/prechterator/data/wo.json` | `/app/data/wo.json` |
 
 Wer die Seite selbst betreibt, ersetzt `web/impressum.html` und `web/datenschutz.html` durch eigene Angaben.
 

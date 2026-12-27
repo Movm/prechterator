@@ -1,0 +1,6 @@
+.env
+.git
+data/*
+!data/antworten.json
+!data/witz.json
+!data/tabu.json
