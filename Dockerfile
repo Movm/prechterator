@@ -1,6 +1,6 @@
 # Coolify baut dieses Image bei jedem Push auf main.
 # Audio, Transkripte und Vektoren sind nicht im Repo: sie werden unter /app/data eingehaengt (siehe README).
-FROM python:3.13-slim
+FROM python:3.15-slim
 WORKDIR /app
 COPY server.py api.py ./
 COPY web web
