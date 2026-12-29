@@ -1,7 +1,8 @@
 """Prechterator-Server. Nur Standardbibliothek. Protokolliert keine Anfragen und keine Thesen.
 
 HOST (Standard 127.0.0.1), PORT (8765),
-HETZNER_API_KEY (oder app/.env), PRECHT_MODELL.
+HETZNER_API_KEY (oder app/.env), PRECHT_MODELL,
+SEITE_URL (oeffentliche Adresse fuer Link-Vorschau und Suchmaschinen, sonst aus der Anfrage).
 """
 import collections, datetime, http.server, json, math, operator, os, pathlib, random, re, sys, threading, time
 from api import post
@@ -10,6 +11,7 @@ APP = pathlib.Path(__file__).resolve().parent
 WEB, DATA = APP / 'web', APP / 'data'
 HOST = os.environ.get('HOST', '127.0.0.1')
 PORT = int(os.environ.get('PORT', '8765'))
+SITE = os.environ.get('SEITE_URL', '').strip().rstrip('/')
 MODEL = os.environ.get('PRECHT_MODELL', 'Aleph-Alpha/Kolibri-1')
 # Kandidaten: thematisch naechste aus dem Topf plus zufaellige, die schon allein komisch sind.
 # Gefragt wird nur aus von Hand gelesenen Saetzen, die fuer sich als Antwort funktionieren (data/antworten.json).
@@ -18,7 +20,7 @@ PICKS = 5  # auf Vorrat: "Noch eine" braucht dann keinen Aufruf
 POOL_AB, FUNNY_ALONE = 2, 6
 CONTEXT_SECONDS = 60
 TYPES = {'.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
-         '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json', '.js': 'text/javascript; charset=utf-8',
+         '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.webmanifest': 'application/manifest+json', '.js': 'text/javascript; charset=utf-8',
          '.css': 'text/css; charset=utf-8', '.m4a': 'audio/mp4', '.woff2': 'font/woff2'}
 
 SAFETY_PROMPT = """Du pruefst den Satz einer Person, bevor eine Comedy-App darauf mit einem Witz antwortet.
@@ -179,11 +181,25 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def send(self, status, body, kind='text/plain', headers=None):
         self.send_response(status)
         for name, value in {'Content-Type': kind, 'Content-Length': str(len(body)),
-                            'Cache-Control': 'no-cache', **HEADERS, **(headers or {})}.items():
+                            'Cache-Control': 'no-cache', **HEADERS, **(headers or {}),
+                            **({'X-Robots-Tag': 'noindex'} if self.path.startswith(('/api/', '/clips/')) else {})}.items():
             self.send_header(name, value)
         self.end_headers()
         if self.command != 'HEAD':
             self.wfile.write(body)
+
+    def site(self):
+        """Oeffentliche Adresse der Seite: Vorschaubilder und Canonical muessen absolut sein."""
+        if SITE:
+            return SITE
+        host = self.headers.get('Host', '')
+        if not re.fullmatch(r'[A-Za-z0-9.-]+(:\d+)?', host):
+            host = f'{HOST}:{PORT}'
+        scheme = 'https' if self.headers.get('X-Forwarded-Proto') == 'https' else 'http'
+        return f'{scheme}://{host}'
+
+    def missing(self):
+        self.send(404, (WEB / '404.html').read_bytes(), TYPES['.html'])
 
     def do_HEAD(self):
         self.do_GET()
@@ -191,7 +207,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/gesund':
             return self.send(200, b'ok')
-        path = self.path.split('?')[0]
+        path, _, query = self.path.partition('?')
+        if path == '/index.html':  # eine Adresse je Seite
+            return self.send(301, b'', headers={'Location': '/' + (f'?{query}' if query else '')})
         if path == '/api/kalender':
             return self.send(200, json.dumps(daily(datetime.date.today()), ensure_ascii=False).encode(), 'application/json')
         if path == '/api/wo':
@@ -204,10 +222,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
             file = DATA / 'clips' / f'{match[1]}.m4a'
         else:
             name = 'index.html' if path == '/' else path[1:]
-            file = WEB / name if re.fullmatch(r'[\w-]+\.(html|js|css|woff2|svg|png|txt|webmanifest)', name) else None
-        if not file or not file.is_file():
-            return self.send(404, b'nicht gefunden')
+            file = WEB / name if re.fullmatch(r'[\w-]+\.(html|js|css|woff2|svg|png|txt|xml|webmanifest)', name) else None
+        if not file or not file.is_file() or file.name == '404.html':
+            return self.missing()
         body = file.read_bytes()
+        if file.suffix in ('.html', '.xml') or file.name == 'robots.txt':
+            body = body.replace(b'%SEITE%', self.site().encode())
         kind = TYPES[file.suffix]
         # Clips und Schriften aendern sich unter demselben Namen nicht.
         cache = {'Cache-Control': 'private, max-age=604800' if file.suffix in ('.m4a', '.woff2') else 'no-cache'}

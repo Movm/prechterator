@@ -1,6 +1,7 @@
 {
   "name": "Prechterator",
   "short_name": "Prechterator",
+  "description": "Tippe eine These ein und Richard David Precht antwortet mit echtem Originalton aus „Lanz & Precht“.",
   "lang": "de",
   "start_url": "./",
   "display": "standalone",
