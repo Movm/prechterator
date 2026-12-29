@@ -150,8 +150,7 @@ today = [None, 0]
 lock = threading.Lock()
 HEADERS = {
     'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer',
-    'Content-Security-Policy': "default-src 'self'; style-src 'self' https://fonts.googleapis.com; "
-                               "font-src https://fonts.gstatic.com; media-src 'self' data:; "
+    'Content-Security-Policy': "default-src 'self'; media-src 'self' data:; "
                                "base-uri 'none'; form-action 'self'; frame-ancestors 'self'",
 }
 
@@ -210,8 +209,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send(404, b'nicht gefunden')
         body = file.read_bytes()
         kind = TYPES[file.suffix]
-        # Clips aendern sich unter derselben Kennung nicht.
-        cache = {'Cache-Control': 'private, max-age=604800' if file.suffix == '.m4a' else 'no-cache'}
+        # Clips und Schriften aendern sich unter demselben Namen nicht.
+        cache = {'Cache-Control': 'private, max-age=604800' if file.suffix in ('.m4a', '.woff2') else 'no-cache'}
         # Safari spielt Audio nur mit Range-Anfragen ab.
         requested = re.fullmatch(r'bytes=(\d*)-(\d*)', self.headers.get('Range', ''))
         if requested and any(requested.groups()):

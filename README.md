@@ -46,4 +46,4 @@ Wer die Seite selbst betreibt, ersetzt `web/impressum.html` und `web/datenschutz
 
 ## Lizenz
 
-MIT für den Code. Die Lizenz gilt nicht für die Zitate und Aufnahmen.
+MIT für den Code. Die Lizenz gilt nicht für die Zitate und Aufnahmen. Die Schrift EB Garamond steht unter der SIL Open Font License (`web/eb-garamond-lizenz.txt`).
